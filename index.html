@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Skylounge – Shisha-Lounge in [Stadt]</title>
+  <meta name="description" content="Shisha-Lounge in [Stadt]: Tee, frische Drinks, Snacks und lange Abende mit Freunden. Täglich geöffnet, Tisch per WhatsApp reservieren.">
+  <!-- Entwurf: vor dem Livegang entfernen -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#2B1328">
+  <link rel="alternate" hreflang="de" href="./">
+  <link rel="alternate" hreflang="en" href="en/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Skylounge – Shisha-Lounge in [Stadt]">
+  <meta property="og:description" content="Tee, frische Drinks, Snacks und lange Abende mit Freunden.">
+  <meta property="og:locale" content="de_DE">
+  <!-- Intro: vor dem ersten Zeichnen einschalten (außer direkt nach einem Sprachwechsel) -->
+  <script>(function(){var r=document.documentElement;try{if(sessionStorage.getItem('sky-intro-weg')){sessionStorage.removeItem('sky-intro-weg');return}}catch(e){}r.classList.add('intro-an','intro-sperre')})()</script>
+  <link rel="preload" as="image" href="assets/video/intro/intro-quer-start.jpg" media="(orientation: landscape)">
+  <link rel="preload" as="image" href="assets/video/intro/intro-hoch-start.jpg" media="(orientation: portrait)">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="intro" data-intro data-pfad="assets/video/intro/" role="region" aria-label="Intro: Skylounge">
+    <video class="intro__video" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true" data-intro-video></video>
+    <div class="intro__dunkel" aria-hidden="true"></div>
+    <button class="btn btn--rand intro__start" type="button" data-intro-start>Eintreten</button>
+    <button class="intro__weiter" type="button" data-intro-weiter>Überspringen</button>
+  </div>
+  <script src="assets/js/intro.js"></script>
+  <a class="skip" href="#lounge">Zum Inhalt springen</a>
+
+  <header class="kopf" data-kopf>
+    <a class="kopf__marke" href="#top" aria-label="Skylounge, nach oben">Skylounge</a>
+    <nav class="kopf__nav" id="nav" aria-label="Hauptmenü">
+      <a href="#lounge">Lounge</a>
+      <a href="#karte">Karte</a>
+      <a href="#abende">Abende</a>
+      <a href="#besuch">Besuch</a>
+      <a class="kopf__sprache" href="en/" hreflang="en" lang="en">English</a>
+    </nav>
+    <div class="kopf__rechts">
+      <a class="btn btn--glut btn--klein" href="#besuch">Reservieren</a>
+      <button class="kopf__menu" type="button" aria-expanded="false" aria-controls="nav" data-menu>
+        <span class="kopf__menu-text" data-auf="Menü" data-zu="Schließen">Menü</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="stapel" id="inhalt">
+
+    <!-- Einstieg -->
+    <section class="panel hero" id="top" aria-label="Willkommen">
+      <picture class="hero__bild">
+        <source media="(max-width: 700px)" srcset="assets/video/hero-mobil.jpg">
+        <img src="assets/video/hero.jpg" alt="" fetchpriority="high">
+      </picture>
+      <video class="hero__video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <source media="(max-width: 700px)" src="assets/video/hero-mobil.mp4" type="video/mp4">
+        <source src="assets/video/hero.mp4" type="video/mp4">
+      </video>
+      <div class="hero__inhalt">
+        <h1 class="hero__titel">Skylounge</h1>
+        <p class="hero__text">Shisha-Lounge in <span class="ph">[Stadt]</span>. Täglich ab <span class="ph">[17]</span> Uhr, Einlass ab 18.</p>
+        <div class="hero__knoepfe">
+          <a class="btn btn--glut" href="#besuch">Tisch reservieren</a>
+          <a class="btn btn--rand" href="#karte">Karte ansehen</a>
+        </div>
+      </div>
+      <div class="panel__schatten" aria-hidden="true"></div>
+    </section>
+
+    <!-- Lounge -->
+    <section class="panel panel--lounge" id="lounge" aria-labelledby="lounge-titel">
+      <div class="panel__innen">
+        <h2 class="panel__titel" id="lounge-titel">Lounge</h2>
+        <div class="panel__text">
+          <p class="gross">Weiche Polster, warmes Licht, gute Musik. Hier sitzt du mit Freunden, bis der Abend vorbei ist.</p>
+          <ul class="fakten">
+            <li><span class="ph">[Anzahl]</span> Plätze, auch für größere Gruppen</li>
+            <li><span class="ph">[Terrasse im Sommer?]</span></li>
+            <li>Einlass ab 18 Jahren</li>
+          </ul>
+        </div>
+        <figure class="bogen">
+          <img src="assets/img/lounge-800.webp" srcset="assets/img/lounge-800.webp 800w, assets/img/lounge-1600.webp 1600w" sizes="(max-width: 800px) 90vw, 40vw" alt="Wasserpfeife und ein Glas Tee vor einem roten Samtsofa" loading="lazy" style="object-position: 38% 50%">
+        </figure>
+      </div>
+      <div class="panel__schatten" aria-hidden="true"></div>
+    </section>
+
+    <!-- Karte -->
+    <section class="panel panel--karte" id="karte" aria-labelledby="karte-titel">
+      <div class="panel__innen">
+        <h2 class="panel__titel" id="karte-titel">Karte</h2>
+        <div class="panel__text">
+          <p class="gross">Frischer Tee, Kaffee, hausgemachte Drinks und kleine Snacks.</p>
+          <p class="hinweis ph">Beispielkarte: Getränke, Snacks und Preise kommen vom Kunden.</p>
+        </div>
+        <figure class="bogen">
+          <img src="assets/img/tee-800.webp" srcset="assets/img/tee-800.webp 800w, assets/img/tee-1600.webp 1600w" sizes="(max-width: 800px) 90vw, 40vw" alt="Tee in Gläsern mit Metallhaltern und frische Minze auf einem dunklen Tisch" loading="lazy" style="object-position: 30% 50%">
+        </figure>
+
+        <div class="karte">
+          <details class="karte__gruppe" name="karte" open>
+            <summary>Tee &amp; Kaffee</summary>
+            <ul class="karte__liste">
+              <li><span class="karte__name">Frischer Minztee</span><span class="karte__info">mit frischer Minze, im Glas oder in der Kanne</span><span class="karte__preis ph">[Preis]</span></li>
+              <li><span class="karte__name">Schwarzer Tee</span><span class="karte__info">im Glas</span><span class="karte__preis ph">[Preis]</span></li>
+              <li><span class="karte__name">Espresso</span><span class="karte__info"></span><span class="karte__preis ph">[Preis]</span></li>
+              <li><span class="karte__name">Cappuccino</span><span class="karte__info"></span><span class="karte__preis ph">[Preis]</span></li>
+            </ul>
+          </details>
+          <details class="karte__gruppe" name="karte">
+            <summary>Hausgemachte Drinks</summary>
+            <ul class="karte__liste">
+              <li><span class="karte__name">Limonade</span><span class="karte__info">Minze, Limette, Soda</span><span class="karte__preis ph">[Preis]</span></li>
+              <li><span class="karte__name">Eistee</span><span class="karte__info">Pfirsich</span><span class="karte__preis ph">[Preis]</span></li>
+              <li><span class="karte__name">Beeren-Mocktail</span><span class="karte__info">Himbeere, Limette, Soda</span><span class="karte__preis ph">[Preis]</span></li>
+            </ul>
+          </details>
+          <details class="karte__gruppe" name="karte">
+            <summary>Softdrinks</summary>
+            <ul class="karte__liste">
+              <li><span class="karte__name">Cola, Cola Zero</span><span class="karte__info">0,33 l</span><span class="karte__preis ph">[Preis]</span></li>
+              <li><span class="karte__name">Wasser</span><span class="karte__info">still oder mit Kohlensäure, 0,5 l</span><span class="karte__preis ph">[Preis]</span></li>
+              <li><span class="karte__name">Energy Drink</span><span class="karte__info">0,25 l</span><span class="karte__preis ph">[Preis]</span></li>
+            </ul>
+          </details>
+          <details class="karte__gruppe" name="karte">
+            <summary>Snacks</summary>
+            <ul class="karte__liste">
+              <li><span class="karte__name">Nachos</span><span class="karte__info">mit Käsedip</span><span class="karte__preis ph">[Preis]</span></li>
+              <li><span class="karte__name">Pommes</span><span class="karte__info"></span><span class="karte__preis ph">[Preis]</span></li>
+              <li><span class="karte__name">Obstteller</span><span class="karte__info">für den Tisch</span><span class="karte__preis ph">[Preis]</span></li>
+            </ul>
+          </details>
+          <p class="karte__fuss">Allergien oder Fragen zur Karte? Sprich uns einfach an. Unsere Shisha-Auswahl zeigen wir dir vor Ort.</p>
+        </div>
+      </div>
+      <div class="panel__schatten" aria-hidden="true"></div>
+    </section>
+
+    <!-- Abende -->
+    <section class="panel panel--abende" id="abende" aria-labelledby="abende-titel">
+      <div class="panel__innen">
+        <h2 class="panel__titel" id="abende-titel">Abende</h2>
+        <div class="panel__text">
+          <dl class="abende">
+            <div>
+              <dt>Fußball live</dt>
+              <dd><span class="ph">[Welche Spiele? z. B. Bundesliga, Champions League]</span></dd>
+            </div>
+            <div>
+              <dt>DJ-Abende</dt>
+              <dd><span class="ph">[Tage eintragen, z. B. freitags und samstags]</span></dd>
+            </div>
+            <div>
+              <dt>Private Feiern</dt>
+              <dd>Geburtstag oder Abend mit der ganzen Gruppe: Schreib uns, dann planen wir deinen Tisch. <span class="ph">[prüfen]</span></dd>
+            </div>
+          </dl>
+          <a class="btn btn--dunkel" href="#" rel="noopener">Neues auf Instagram <span class="ph">[Link]</span></a>
+        </div>
+        <figure class="bogen">
+          <img src="assets/img/rauch-800.webp" srcset="assets/img/rauch-800.webp 800w, assets/img/rauch-1600.webp 1600w" sizes="(max-width: 800px) 90vw, 40vw" alt="Wasserpfeife mit aufsteigendem Rauch an einer Bar" loading="lazy" style="object-position: 50% 40%">
+        </figure>
+      </div>
+      <div class="panel__schatten" aria-hidden="true"></div>
+    </section>
+
+    <!-- Besuch -->
+    <section class="panel panel--besuch" id="besuch" aria-labelledby="besuch-titel">
+      <div class="panel__innen">
+        <h2 class="panel__titel" id="besuch-titel">Besuch</h2>
+
+        <div class="besuch">
+          <div class="besuch__block">
+            <h3>Adresse</h3>
+            <p><span class="ph">[Straße Hausnummer]</span><br><span class="ph">[PLZ Stadt]</span></p>
+            <a class="link" href="#" rel="noopener">Route planen <span class="ph">[Maps-Link]</span></a>
+          </div>
+          <div class="besuch__block">
+            <h3>Öffnungszeiten</h3>
+            <dl class="zeiten">
+              <div><dt>Mo – Do</dt><dd class="ph">[17 – 1 Uhr]</dd></div>
+              <div><dt>Fr – Sa</dt><dd class="ph">[17 – 3 Uhr]</dd></div>
+              <div><dt>So</dt><dd class="ph">[17 – 1 Uhr]</dd></div>
+            </dl>
+          </div>
+          <div class="besuch__block">
+            <h3>Reservieren</h3>
+            <p>Am schnellsten per WhatsApp oder Anruf.</p>
+            <div class="besuch__knoepfe">
+              <a class="btn btn--dunkel" href="https://wa.me/49" rel="noopener">WhatsApp <span class="ph">[Nr.]</span></a>
+              <a class="btn btn--rand" href="tel:+49">Anrufen <span class="ph">[Nr.]</span></a>
+            </div>
+          </div>
+        </div>
+
+        <form class="form" action="https://formspree.io/f/DEINE_FORMSPREE_ID" method="POST" novalidate
+              data-msg-offline="Das Formular ist noch nicht angebunden. Bitte reserviere per WhatsApp oder Anruf."
+              data-msg-senden="Wird gesendet …"
+              data-msg-ok="Danke! Wir melden uns per WhatsApp oder Anruf, sobald dein Tisch bestätigt ist."
+              data-msg-fehler="Das hat nicht geklappt. Bitte versuch es noch einmal oder schreib uns per WhatsApp."
+              data-msg-pflicht="Bitte fülle die markierten Felder aus.">
+          <h3 class="form__titel">Tisch anfragen</h3>
+          <div class="form__raster">
+            <label class="feld">
+              <span>Name</span>
+              <input name="name" type="text" autocomplete="name" required>
+            </label>
+            <label class="feld">
+              <span>Telefon oder WhatsApp</span>
+              <input name="telefon" type="tel" autocomplete="tel" inputmode="tel" required>
+            </label>
+            <label class="feld">
+              <span>Datum</span>
+              <input name="datum" type="date" required data-heute>
+            </label>
+            <label class="feld">
+              <span>Uhrzeit</span>
+              <input name="uhrzeit" type="time" required>
+            </label>
+            <label class="feld">
+              <span>Personen</span>
+              <select name="personen" required>
+                <option value="" selected disabled>Bitte wählen</option>
+                <option>2</option><option>3</option><option>4</option><option>5</option>
+                <option>6</option><option>7</option><option>8</option><option value="9+">9 oder mehr</option>
+              </select>
+            </label>
+            <label class="feld feld--breit">
+              <span>Nachricht (optional)</span>
+              <textarea name="nachricht" rows="2"></textarea>
+            </label>
+          </div>
+          <label class="haken">
+            <input type="checkbox" name="volljaehrig" required>
+            <span>Alle Gäste am Tisch sind mindestens 18 Jahre alt.</span>
+          </label>
+          <p class="form__klein">Mit dem Absenden werden deine Angaben zur Bearbeitung der Anfrage an uns übermittelt. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+          <input type="text" name="_gotcha" class="falle" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn--dunkel" type="submit">Anfrage senden</button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </form>
+
+        <figure class="bogen bogen--klein">
+          <img src="assets/img/lampe-800.webp" srcset="assets/img/lampe-800.webp 800w, assets/img/lampe-1600.webp 1600w" sizes="(max-width: 800px) 90vw, 30vw" alt="Orientalische Wandlampe mit warmem Licht vor gemusterter Tapete" loading="lazy" style="object-position: 40% 50%">
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <p class="fuss__marke">Skylounge</p>
+    <div class="fuss__zeile">
+      <p>Shisha-Lounge in <span class="ph">[Stadt]</span>. Zutritt ab 18 Jahren.</p>
+      <nav class="fuss__links" aria-label="Rechtliches">
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="#" rel="noopener">Instagram</a>
+        <a href="en/" hreflang="en" lang="en">English</a>
+        <button type="button" data-intro-nochmal>Intro ansehen</button>
+      </nav>
+      <p class="fuss__credit">Website von <a href="https://jh-develop.de" rel="noopener">JH Develop</a></p>
+    </div>
+  </footer>
+
+  <p class="entwurf" role="note">Entwurf: gestrichelt markierte Stellen sind Platzhalter.</p>
+
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
