@@ -26,7 +26,8 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hoch = window.matchMedia('(orientation: portrait)').matches;
   const pfad = intro.dataset.pfad || 'assets/video/intro/';
-  const ZEIT_KNOPF = 4.5; // Sekunde im Video, ab der Name und Zeile stehen
+  // Sekunde im Video, ab der Name und Zeile stehen (quer: Kling 4.0, hoch: Blender)
+  const ZEIT_KNOPF = hoch ? 4.5 : 3.3;
 
   let fertig = false;
   let aus = false;

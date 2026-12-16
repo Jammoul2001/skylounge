@@ -1,26 +1,10 @@
 /* Shisha-Lounge – Skripte
-   - Video im Einstieg erst zeigen, wenn es läuft (kein Blitzen)
    - Farbflächen stapeln sich beim Scrollen (CSS sticky, hier nur die Höhe)
    - Lenis für weiches Scrollen, GSAP für Abdunkeln und leichte Foto-Bewegung
    - Menü auf dem Handy, Reservierungsformular (Formspree) */
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const root = document.documentElement;
-
-  /* ---------- Video ---------- */
-  const video = document.querySelector('.hero__video');
-  if (video) {
-    if (reduce) {
-      video.pause();
-      video.removeAttribute('autoplay');
-    } else {
-      const zeigen = () => video.classList.add('is-bereit');
-      if (video.readyState >= 3 && !video.paused) zeigen();
-      else video.addEventListener('playing', zeigen, { once: true });
-      const p = video.play();
-      if (p && p.catch) p.catch(() => {});
-    }
-  }
 
   /* ---------- Stapel ---------- */
   const stapel = document.querySelector('.stapel');
@@ -101,16 +85,16 @@
       });
     });
 
-    document.querySelectorAll('.bogen img').forEach((img) => {
-      const bogen = img.parentElement;
-      const panel = bogen.closest('.panel');
-      const bogenTop = () => naturTop(panel) + (bogen.getBoundingClientRect().top - panel.getBoundingClientRect().top);
+    document.querySelectorAll('.foto img').forEach((img) => {
+      const rahmen = img.parentElement;
+      const panel = rahmen.closest('.panel');
+      const rahmenTop = () => naturTop(panel) + (rahmen.getBoundingClientRect().top - panel.getBoundingClientRect().top);
       gsap.fromTo(img, { yPercent: -5 }, {
         yPercent: 5,
         ease: 'none',
         scrollTrigger: {
-          start: () => bogenTop() - window.innerHeight,
-          end: () => bogenTop() + bogen.offsetHeight,
+          start: () => rahmenTop() - window.innerHeight,
+          end: () => rahmenTop() + rahmen.offsetHeight,
           scrub: true,
           invalidateOnRefresh: true,
         },

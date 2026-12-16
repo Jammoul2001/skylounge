@@ -7,7 +7,7 @@
   <meta name="description" content="Shisha lounge in [City]: tea, fresh drinks, snacks and long evenings with friends. Open daily, book a table via WhatsApp.">
   <!-- Draft: remove before going live -->
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#2B1328">
+  <meta name="theme-color" content="#060D0B">
   <link rel="alternate" hreflang="de" href="../">
   <link rel="alternate" hreflang="en" href="./">
   <meta property="og:type" content="website">
@@ -19,8 +19,9 @@
   <link rel="preload" as="image" href="../assets/video/intro/intro-quer-start.jpg" media="(orientation: landscape)">
   <link rel="preload" as="image" href="../assets/video/intro/intro-hoch-start.jpg" media="(orientation: portrait)">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="../assets/fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/libre-caslon-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/josefin-slab-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
@@ -43,7 +44,7 @@
       <a class="kopf__sprache" href="../" hreflang="de" lang="de">Deutsch</a>
     </nav>
     <div class="kopf__rechts">
-      <a class="btn btn--glut btn--klein" href="#besuch">Book a table</a>
+      <a class="btn btn--hell btn--klein" href="#besuch">Book a table</a>
       <button class="kopf__menu" type="button" aria-expanded="false" aria-controls="nav" data-menu>
         <span class="kopf__menu-text" data-auf="Menu" data-zu="Close">Menu</span>
       </button>
@@ -54,19 +55,23 @@
 
     <!-- Welcome -->
     <section class="panel hero" id="top" aria-label="Welcome">
-      <picture class="hero__bild">
-        <source media="(max-width: 700px)" srcset="../assets/video/hero-mobil.jpg">
-        <img src="../assets/video/hero.jpg" alt="" fetchpriority="high">
-      </picture>
-      <video class="hero__video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
-        <source media="(max-width: 700px)" src="../assets/video/hero-mobil.mp4" type="video/mp4">
-        <source src="../assets/video/hero.mp4" type="video/mp4">
-      </video>
+      <div class="wand" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 700px) and (orientation: portrait)" srcset="../assets/img/wand-900.webp">
+          <img class="wand__bild" src="../assets/img/wand-1920.webp" alt="" fetchpriority="high">
+        </picture>
+        <picture>
+          <source media="(max-width: 700px) and (orientation: portrait)" srcset="../assets/img/wand-licht-800.webp">
+          <img class="wand__bild wand__licht" src="../assets/img/wand-licht-1600.webp" alt="" fetchpriority="high">
+        </picture>
+        <img class="wand__blatt" src="../assets/img/blatt-900.webp" alt="">
+        <img class="wand__blatt wand__blatt--vorn" src="../assets/img/blatt-unscharf-500.webp" alt="">
+      </div>
+      <h1 class="schild" data-name="Skylounge">Skylounge</h1>
       <div class="hero__inhalt">
-        <h1 class="hero__titel">Skylounge</h1>
         <p class="hero__text">Shisha lounge in <span class="ph">[City]</span>. Open daily from <span class="ph">[5 pm]</span>, entry 18+.</p>
         <div class="hero__knoepfe">
-          <a class="btn btn--glut" href="#besuch">Book a table</a>
+          <a class="btn btn--hell" href="#besuch">Book a table</a>
           <a class="btn btn--rand" href="#karte">See the menu</a>
         </div>
       </div>
@@ -78,15 +83,15 @@
       <div class="panel__innen">
         <h2 class="panel__titel" id="lounge-titel">Lounge</h2>
         <div class="panel__text">
-          <p class="gross">Soft cushions, warm light, good music. Sit back with your friends and stay until the night is over.</p>
+          <p class="gross">Soft cushions, low light, good music. Sit back with your friends and stay until the night is over.</p>
           <ul class="fakten">
             <li><span class="ph">[Number]</span> seats, groups welcome</li>
             <li><span class="ph">[Terrace in summer?]</span></li>
             <li>Entry from 18 years</li>
           </ul>
         </div>
-        <figure class="bogen">
-          <img src="../assets/img/lounge-800.webp" srcset="../assets/img/lounge-800.webp 800w, ../assets/img/lounge-1600.webp 1600w" sizes="(max-width: 800px) 90vw, 40vw" alt="Water pipe and a glass of tea in front of a red velvet sofa" loading="lazy" style="object-position: 38% 50%">
+        <figure class="foto">
+          <img src="../assets/img/shisha-800.webp" srcset="../assets/img/shisha-800.webp 800w, ../assets/img/shisha-1300.webp 1300w" sizes="(max-width: 860px) 92vw, 46vw" alt="Water pipe in front of dense green leaves" loading="lazy">
         </figure>
       </div>
       <div class="panel__schatten" aria-hidden="true"></div>
@@ -94,15 +99,14 @@
 
     <!-- Menu -->
     <section class="panel panel--karte" id="karte" aria-labelledby="karte-titel">
-      <div class="panel__innen">
+      <div class="grund" aria-hidden="true"></div>
+      <div class="flyer">
+        <img class="flyer__rund" src="../assets/img/drink-800.webp" width="800" height="800" alt="Red drink with a foam top at the bar" loading="lazy">
         <h2 class="panel__titel" id="karte-titel">Menu</h2>
-        <div class="panel__text">
+        <div class="flyer__text">
           <p class="gross">Fresh tea, coffee, homemade drinks and small snacks.</p>
           <p class="hinweis ph">Sample menu: drinks, snacks and prices will come from the client.</p>
         </div>
-        <figure class="bogen">
-          <img src="../assets/img/tee-800.webp" srcset="../assets/img/tee-800.webp 800w, ../assets/img/tee-1600.webp 1600w" sizes="(max-width: 800px) 90vw, 40vw" alt="Tea in glasses with metal holders and fresh mint on a dark table" loading="lazy" style="object-position: 30% 50%">
-        </figure>
 
         <div class="karte">
           <details class="karte__gruppe" name="karte" open>
@@ -146,6 +150,10 @@
 
     <!-- Nights -->
     <section class="panel panel--abende" id="abende" aria-labelledby="abende-titel">
+      <picture class="kohle">
+        <source media="(max-width: 860px)" srcset="../assets/img/kohle-900.webp">
+        <img src="../assets/img/kohle-1920.webp" alt="Glowing coals on a shisha bowl" loading="lazy">
+      </picture>
       <div class="panel__innen">
         <h2 class="panel__titel" id="abende-titel">Nights</h2>
         <div class="panel__text">
@@ -163,11 +171,8 @@
               <dd>Birthday or a night out with the whole group: message us and we'll plan your table. <span class="ph">[check]</span></dd>
             </div>
           </dl>
-          <a class="btn btn--dunkel" href="#" rel="noopener">What's new on Instagram <span class="ph">[Link]</span></a>
+          <a class="btn btn--hell" href="#" rel="noopener">What's new on Instagram <span class="ph">[Link]</span></a>
         </div>
-        <figure class="bogen">
-          <img src="../assets/img/rauch-800.webp" srcset="../assets/img/rauch-800.webp 800w, ../assets/img/rauch-1600.webp 1600w" sizes="(max-width: 800px) 90vw, 40vw" alt="Water pipe with rising smoke at a bar" loading="lazy" style="object-position: 50% 40%">
-        </figure>
       </div>
       <div class="panel__schatten" aria-hidden="true"></div>
     </section>
@@ -184,14 +189,6 @@
             <a class="link" href="#" rel="noopener">Get directions <span class="ph">[Maps link]</span></a>
           </div>
           <div class="besuch__block">
-            <h3>Opening hours</h3>
-            <dl class="zeiten">
-              <div><dt>Mon – Thu</dt><dd class="ph">[5 pm – 1 am]</dd></div>
-              <div><dt>Fri – Sat</dt><dd class="ph">[5 pm – 3 am]</dd></div>
-              <div><dt>Sun</dt><dd class="ph">[5 pm – 1 am]</dd></div>
-            </dl>
-          </div>
-          <div class="besuch__block">
             <h3>Book a table</h3>
             <p>Quickest via WhatsApp or phone.</p>
             <div class="besuch__knoepfe">
@@ -200,6 +197,18 @@
             </div>
           </div>
         </div>
+
+        <section class="aushang" aria-labelledby="zeiten-titel">
+          <div class="flyer flyer--klein">
+            <img class="flyer__rund" src="../assets/img/kohle-rund-480.webp" width="480" height="480" alt="" loading="lazy">
+            <h3 class="aushang__titel" id="zeiten-titel">Opening hours</h3>
+            <dl class="zeiten">
+              <div><dt>Mon – Thu</dt><dd class="ph">[5 pm – 1 am]</dd></div>
+              <div><dt>Fri – Sat</dt><dd class="ph">[5 pm – 3 am]</dd></div>
+              <div><dt>Sun</dt><dd class="ph">[5 pm – 1 am]</dd></div>
+            </dl>
+          </div>
+        </section>
 
         <form class="form" action="https://formspree.io/f/DEINE_FORMSPREE_ID" method="POST" novalidate
               data-msg-offline="The form isn't connected yet. Please book via WhatsApp or phone."
@@ -248,9 +257,6 @@
           <p class="form__status" role="status" aria-live="polite"></p>
         </form>
 
-        <figure class="bogen bogen--klein">
-          <img src="../assets/img/lampe-800.webp" srcset="../assets/img/lampe-800.webp 800w, ../assets/img/lampe-1600.webp 1600w" sizes="(max-width: 800px) 90vw, 30vw" alt="Oriental wall lamp with warm light in front of patterned wallpaper" loading="lazy" style="object-position: 40% 50%">
-        </figure>
       </div>
     </section>
   </main>
