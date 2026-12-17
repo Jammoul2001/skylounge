@@ -367,6 +367,48 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .panel--karte .panel__titel { text-align: center; font-size: clamp(3.5rem, 9vw, 7rem); }
 
+/* ---------- Shisha: Sorten als Leuchtschrift, Licht aus und durchgestrichen = ausverkauft ---------- */
+.panel--shisha { background: var(--nacht); }
+.grund--wand { background-image: url("../img/wand-1920.webp"); }
+.panel--shisha .panel__titel { grid-column: 1 / span 6; }
+.panel--shisha .panel__text { grid-column: 7 / -1; align-self: end; gap: 1rem; }
+.sorten {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3rem clamp(1.5rem, 4vw, 4rem);
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+.sorten__gruppe h3 { font: 600 1.0625rem/1.3 var(--text); opacity: .8; }
+.sorten__gruppe ul { display: grid; gap: 1.35rem; margin-top: 1.1rem; }
+.sorte { scroll-margin-top: 6rem; }
+.sorte__name {
+  font-family: var(--schild);
+  font-weight: 300;
+  font-size: clamp(1.875rem, 3vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: .01em;
+  color: var(--neon);
+  -webkit-text-stroke: .01em currentColor;
+  text-shadow: 0 0 .1em rgb(180 210 255 / .75), 0 0 .45em rgb(90 145 255 / .6), 0 0 1em rgb(60 115 255 / .35);
+  transition: color .4s ease, text-shadow .4s ease;
+}
+.sorte__info { margin-top: .1rem; font-size: 1rem; opacity: .82; }
+.sorte.ist-aus .sorte__name {
+  color: rgb(176 196 220 / .55);
+  text-shadow: none;
+  text-decoration: line-through .055em rgb(214 226 242 / .85);
+}
+.sorte.ist-aus .sorte__info { opacity: 1; }
+.sorte__tipp { display: inline-block; padding: .3rem 0; font-weight: 600; text-underline-offset: .2em; }
+/* Nach dem Antippen der Empfehlung kurz zeigen, welche Sorte gemeint ist */
+.sorte.ist-gemeint { animation: gemeint 1.8s ease both; }
+@keyframes gemeint {
+  0%, 100% { box-shadow: 0 0 0 .6rem rgb(141 183 255 / 0); background: rgb(141 183 255 / 0); }
+  20%, 60% { box-shadow: 0 0 0 .6rem rgb(141 183 255 / .16); background: rgb(141 183 255 / .16); }
+}
+.sorten__fuss { grid-column: 1 / -1; margin-top: clamp(2.5rem, 5vw, 3.5rem); font-size: .9375rem; opacity: .85; }
+
 /* ---------- Abende: Glut über die ganze Fläche ---------- */
 .panel--abende { background: var(--nacht); }
 .kohle { display: block; }
@@ -755,6 +797,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   .panel--lounge .panel__titel,
   .panel--lounge .panel__text,
   .panel--lounge .foto,
+  .panel--shisha .panel__titel,
+  .panel--shisha .panel__text,
   .panel--abende .panel__titel,
   .panel--abende .panel__text,
   .panel--besuch .panel__titel,
@@ -764,6 +808,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 
   .panel--lounge .foto { margin-top: 2.5rem; max-height: none; }
   .grund { background-image: url("../img/palme-900.webp"); }
+  .grund--wand { background-image: url("../img/wand-900.webp"); }
+  .panel--shisha .panel__text { margin-top: 1.5rem; }
+  .sorten { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
 
   /* Glut als Bild oben, läuft weich ins Dunkle aus */
   .kohle img { position: static; height: auto; aspect-ratio: 900 / 735; }

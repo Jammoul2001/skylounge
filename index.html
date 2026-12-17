@@ -38,6 +38,7 @@
     <nav class="kopf__nav" id="nav" aria-label="Hauptmenü">
       <a href="#lounge">Lounge</a>
       <a href="#karte">Karte</a>
+      <a href="#shisha">Shisha</a>
       <a href="#abende">Abende</a>
       <a href="#besuch">Besuch</a>
       <a class="kopf__sprache" href="en/" hreflang="en" lang="en">English</a>
@@ -141,8 +142,26 @@
               <li><span class="karte__name">Obstteller</span><span class="karte__info">für den Tisch</span><span class="karte__preis ph">[Preis]</span></li>
             </ul>
           </details>
-          <p class="karte__fuss">Allergien oder Fragen zur Karte? Sprich uns einfach an. Unsere Shisha-Auswahl zeigen wir dir vor Ort.</p>
+          <p class="karte__fuss">Allergien oder Fragen zur Karte? Sprich uns einfach an.</p>
         </div>
+      </div>
+      <div class="panel__schatten" aria-hidden="true"></div>
+    </section>
+
+    <!-- Shisha: Sorten aus assets/data/shisha.json, ausverkaufte kommen von api/shisha (Seite für den Besitzer: /theke/) -->
+    <section class="panel panel--shisha" id="shisha" aria-labelledby="shisha-titel">
+      <div class="grund grund--wand" aria-hidden="true"></div>
+      <div class="panel__innen">
+        <h2 class="panel__titel" id="shisha-titel">Shisha</h2>
+        <div class="panel__text">
+          <p class="gross">Leuchtet der Name, ist die Sorte da. Durchgestrichen heißt: gerade ausverkauft.</p>
+          <p class="hinweis ph">Beispielsorten: Die echte Auswahl kommt vom Kunden.</p>
+        </div>
+        <div class="sorten" data-shisha data-daten="assets/data/shisha.json" data-api="api/shisha"
+             data-aus="Gerade ausverkauft." data-tipp="Ähnlich:" data-keine="Frag uns, wir finden etwas Passendes.">
+          <noscript><p>Frag uns vor Ort, welche Sorten gerade da sind.</p></noscript>
+        </div>
+        <p class="sorten__fuss">Shisha gibt es bei uns nur ab 18 Jahren.</p>
       </div>
       <div class="panel__schatten" aria-hidden="true"></div>
     </section>
@@ -280,6 +299,7 @@
   <script src="assets/vendor/lenis.min.js" defer></script>
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/shisha.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 </body>
 </html>

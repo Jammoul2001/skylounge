@@ -1,0 +1,79 @@
+/* Seite für den Besitzer: große Schalter, auch im Dunkeln mit einer Hand zu bedienen */
+.theke main { max-width: 34rem; margin: 0 auto; padding: 2rem 1.25rem 6rem; }
+.theke h1 { font-family: var(--display); font-size: 2.5rem; line-height: 1.1; }
+.theke [hidden] { display: none; }
+
+.anmelden { display: grid; gap: .6rem; justify-items: start; margin-top: 2rem; }
+.anmelden label { font-weight: 600; }
+.anmelden input {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: .6rem 1rem;
+  font: inherit;
+  color: var(--kakao);
+  background: var(--papier);
+  border: 0;
+  border-radius: .75rem;
+}
+.anmelden .btn { margin-top: .6rem; }
+
+.stand { margin-top: .5rem; opacity: .85; }
+.theke h2 { margin-top: 2.25rem; font: 600 1.0625rem/1.3 var(--text); opacity: .8; }
+.theke ul { margin-top: .5rem; }
+.theke li + li { border-top: 1px solid rgb(244 250 255 / .14); }
+
+.schalter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 1rem;
+  align-items: center;
+  width: 100%;
+  min-height: 4.5rem;
+  padding: .7rem 0;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.schalter__name { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+.schalter__info { grid-column: 1; font-size: .9375rem; line-height: 1.4; opacity: .85; }
+.schalter__bahn {
+  grid-area: 1 / 2 / span 2;
+  width: 3.75rem;
+  height: 2.125rem;
+  padding: .25rem;
+  background: var(--neon-schein);
+  border-radius: 999px;
+  transition: background .2s ease;
+}
+.schalter__bahn::before {
+  content: "";
+  display: block;
+  width: 1.625rem;
+  height: 1.625rem;
+  background: var(--nacht);
+  border-radius: 50%;
+  transform: translateX(1.625rem);
+  transition: transform .2s var(--ease-out);
+}
+.schalter[aria-checked="false"] .schalter__name { opacity: .6; text-decoration: line-through; }
+.schalter[aria-checked="false"] .schalter__bahn { background: rgb(244 250 255 / .22); }
+.schalter[aria-checked="false"] .schalter__bahn::before { background: var(--neon); transform: none; }
+.schalter[aria-busy="true"] .schalter__bahn { opacity: .55; }
+
+[data-abmelden] { margin-top: 2.5rem; }
+.meldung:not(:empty) {
+  position: sticky;
+  bottom: 1rem;
+  margin-top: 1.5rem;
+  padding: .8rem 1.1rem;
+  color: var(--papier);
+  background: var(--kupfer);
+  border-radius: .75rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .schalter__bahn, .schalter__bahn::before { transition: none; }
+}

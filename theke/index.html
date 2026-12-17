@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Theke – Shishasorten</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#060D0B">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="theke.css">
+</head>
+<body class="theke">
+  <main>
+    <h1>Shishasorten</h1>
+
+    <form class="anmelden" data-anmelden hidden>
+      <label for="code">Code</label>
+      <input id="code" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
+      <button class="btn btn--hell" type="submit">Anmelden</button>
+    </form>
+
+    <div data-liste hidden>
+      <p class="stand" data-stand></p>
+      <div data-gruppen></div>
+      <button class="btn btn--rand" type="button" data-abmelden>Abmelden</button>
+    </div>
+
+    <p class="meldung" data-meldung role="alert"></p>
+    <noscript><p>Diese Seite braucht JavaScript.</p></noscript>
+  </main>
+  <script src="../assets/js/shisha.js"></script>
+  <script src="theke.js"></script>
+</body>
+</html>

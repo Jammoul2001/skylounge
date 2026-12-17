@@ -3,3 +3,6 @@ README.md
 serve.py
 .claude/
 UEBERGABE.md
+.dev.vars
+.wrangler/
+theke-status.json

@@ -1,0 +1,22 @@
+{
+  "hinweis": "Beispielsorten. id nie ändern, aehnlich = beste Empfehlung zuerst.",
+  "gruppen": [
+    {"id": "frisch", "de": "Frisch", "en": "Fresh"},
+    {"id": "fruchtig", "de": "Fruchtig", "en": "Fruity"},
+    {"id": "klassisch", "de": "Klassisch", "en": "Classic"}
+  ],
+  "sorten": [
+    {"id": "minze", "gruppe": "frisch", "de": ["Minze", "klar und frisch"], "en": ["Mint", "clean and fresh"], "aehnlich": ["eisminze", "zitrone-minze", "traube-minze"]},
+    {"id": "eisminze", "gruppe": "frisch", "de": ["Eisminze", "Minze, extra kühl"], "en": ["Ice mint", "mint, extra cool"], "aehnlich": ["minze", "zitrone-minze"]},
+    {"id": "zitrone-minze", "gruppe": "frisch", "de": ["Zitrone-Minze", "säuerlich und frisch"], "en": ["Lemon mint", "tangy and fresh"], "aehnlich": ["minze", "eisminze", "traube-minze"]},
+    {"id": "traube-minze", "gruppe": "frisch", "de": ["Traube-Minze", "fruchtig und kühl"], "en": ["Grape mint", "fruity and cool"], "aehnlich": ["traube", "zitrone-minze", "minze"]},
+    {"id": "wassermelone", "gruppe": "fruchtig", "de": ["Wassermelone", "leicht und saftig"], "en": ["Watermelon", "light and juicy"], "aehnlich": ["pfirsich", "mango", "blaubeere"]},
+    {"id": "blaubeere", "gruppe": "fruchtig", "de": ["Blaubeere", "beerig und mild"], "en": ["Blueberry", "mild berry"], "aehnlich": ["kirsche", "traube", "wassermelone"]},
+    {"id": "pfirsich", "gruppe": "fruchtig", "de": ["Pfirsich", "weich und süß"], "en": ["Peach", "soft and sweet"], "aehnlich": ["mango", "wassermelone"]},
+    {"id": "mango", "gruppe": "fruchtig", "de": ["Mango", "tropisch und süß"], "en": ["Mango", "tropical and sweet"], "aehnlich": ["pfirsich", "wassermelone"]},
+    {"id": "doppelapfel", "gruppe": "klassisch", "de": ["Doppelapfel", "Apfel mit Anis"], "en": ["Double apple", "apple with anise"], "aehnlich": ["traube", "minze"]},
+    {"id": "traube", "gruppe": "klassisch", "de": ["Traube", "voll und süß"], "en": ["Grape", "full and sweet"], "aehnlich": ["traube-minze", "blaubeere"]},
+    {"id": "kirsche", "gruppe": "klassisch", "de": ["Kirsche", "süß und säuerlich"], "en": ["Cherry", "sweet and tart"], "aehnlich": ["blaubeere", "traube"]},
+    {"id": "vanille", "gruppe": "klassisch", "de": ["Vanille", "cremig und mild"], "en": ["Vanilla", "creamy and mild"], "aehnlich": ["kirsche", "pfirsich"]}
+  ]
+}
