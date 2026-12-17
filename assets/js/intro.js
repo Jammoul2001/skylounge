@@ -1,7 +1,7 @@
 /* Skylounge – Intro
    Läuft direkt nach dem Intro-Markup (nicht verzögert), damit das Video sofort startet.
-   Ablauf: Video (Glut, Rauch, Name) → auf dem Schlussbild erscheint „Eintreten“ →
-   Klick: Kamera taucht ein, Bild wird dunkel, die Seite blendet ein.
+   Ablauf: Video (Rauch, Name) → der Name steht kurz → die Seite öffnet sich von selbst:
+   Kamera taucht ein, Bild wird dunkel, die Seite blendet ein. „Überspringen“ oder Esc geht jederzeit.
    Ohne Autoplay (z. B. Stromsparmodus) oder bei „Weniger Bewegung“: gleich das Schlussbild. */
 (() => {
   const root = document.documentElement;
@@ -21,13 +21,15 @@
   try { history.scrollRestoration = 'manual'; } catch (err) { /* egal */ }
 
   const video = intro.querySelector('[data-intro-video]');
-  const start = intro.querySelector('[data-intro-start]');
   const weiter = intro.querySelector('[data-intro-weiter]');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hoch = window.matchMedia('(orientation: portrait)').matches;
   const pfad = intro.dataset.pfad || 'assets/video/intro/';
   // Sekunde im Video, ab der Name und Zeile stehen (quer: Kling 4.0, hoch: Blender)
-  const ZEIT_KNOPF = hoch ? 4.5 : 3.3;
+  const ZEIT_NAME = hoch ? 4.5 : 3.3;
+  // So lange bleibt der Name stehen, bevor sich die Seite öffnet (Millisekunden)
+  const HALTEN = 1200;
+  const HALTEN_STANDBILD = 1800;
 
   let fertig = false;
   let aus = false;
@@ -43,17 +45,18 @@
     try { video.load(); } catch (err) { /* egal */ }
   };
 
-  const zeigeFertig = () => {
+  // Name steht: kurz halten, dann von selbst öffnen
+  const nameSteht = (halten = HALTEN) => {
     if (fertig) return;
     fertig = true;
-    intro.classList.add('ist-fertig');
+    setTimeout(() => beenden(), halten);
   };
 
   const standbild = () => {
     if (aus || intro.classList.contains('ist-standbild')) return;
     intro.classList.add('ist-standbild');
     videoStoppen();
-    zeigeFertig();
+    nameSteht(HALTEN_STANDBILD);
   };
 
   const beenden = () => {
@@ -73,7 +76,6 @@
     }, reduce ? 450 : 1500);
   };
 
-  start.addEventListener('click', beenden);
   weiter.addEventListener('click', beenden);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') beenden(); });
 
@@ -83,8 +85,8 @@
   }
 
   video.addEventListener('playing', () => video.classList.add('is-bereit'), { once: true });
-  video.addEventListener('timeupdate', () => { if (video.currentTime >= ZEIT_KNOPF) zeigeFertig(); });
-  video.addEventListener('ended', zeigeFertig);
+  video.addEventListener('timeupdate', () => { if (video.currentTime >= ZEIT_NAME) nameSteht(); });
+  video.addEventListener('ended', () => nameSteht());
   video.addEventListener('error', () => { if (video.getAttribute('src')) standbild(); });
 
   video.src = pfad + (hoch ? 'intro-hoch.mp4' : 'intro-quer.mp4');
@@ -92,4 +94,6 @@
   if (p && p.catch) p.catch(standbild);
   // Startet nichts (langsames Netz, Autoplay gesperrt), dann das Schlussbild zeigen
   setTimeout(() => { if (!video.classList.contains('is-bereit')) standbild(); }, 4000);
+  // Stockt das Video unterwegs, öffnet sich die Seite trotzdem
+  setTimeout(beenden, 12000);
 })();

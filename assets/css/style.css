@@ -844,38 +844,6 @@ html { scrollbar-gutter: stable; }
   pointer-events: none;
 }
 
-/* „Eintreten“ sitzt unter „Shisha-Lounge“ im Video. Die Lage rechnet mit derselben
-   Skalierung wie object-fit: cover (Video 1920×1080, Zeile endet 108 px unter der Mitte). */
-.intro__start {
-  position: absolute;
-  left: 50%;
-  top: calc(50% + 166 * max(100vw / 1920, 100vh / 1080));
-  top: calc(50% + 166 * max(100cqw / 1920, 100cqh / 1080));
-  min-width: 10.5rem;
-  color: var(--neon);
-  border-color: rgb(244 250 255 / .7);
-  background: rgb(6 13 11 / .25);
-  opacity: 0;
-  transform: translate(-50%, .75rem);
-  pointer-events: none;
-  transition: opacity .9s var(--ease-out), transform .9s var(--ease-out);
-}
-@media (orientation: portrait) {
-  /* Hochformat-Video 1080×1920, Zeile endet 65 px unter der Mitte */
-  .intro__start {
-    top: calc(50% + 145 * max(100vw / 1080, 100vh / 1920));
-    top: calc(50% + 145 * max(100cqw / 1080, 100cqh / 1920));
-  }
-}
-.intro.ist-fertig .intro__start {
-  opacity: 1;
-  transform: translate(-50%, 0);
-  pointer-events: auto;
-}
-@media (hover: hover) {
-  .intro__start:hover { opacity: 1; background: rgb(244 250 255 / .12); }
-}
-
 .intro__weiter {
   position: absolute;
   right: max(1rem, env(safe-area-inset-right));
@@ -890,11 +858,9 @@ html { scrollbar-gutter: stable; }
   cursor: pointer;
   transition: opacity .4s ease;
 }
-.intro.ist-fertig .intro__weiter { opacity: 0; pointer-events: none; }
 
-/* Übergang „Eintauchen“: Knopf weg, Kamera fährt hinein, Bild wird dunkel, Seite blendet ein */
+/* Übergang „Eintauchen“: Kamera fährt hinein, Bild wird dunkel, Seite blendet ein */
 .intro.ist-aus { pointer-events: none; opacity: 0; transition: opacity .65s ease .8s; }
-.intro.ist-aus .intro__start,
 .intro.ist-aus .intro__weiter { opacity: 0; transition: opacity .3s ease; }
 .intro.ist-aus .intro__video { transform: scale(1.18); transition: transform 1.45s cubic-bezier(.5, 0, .25, 1); }
 .intro.ist-aus .intro__dunkel { opacity: 1; transition: opacity .7s cubic-bezier(.4, 0, .6, 1) .25s; }
